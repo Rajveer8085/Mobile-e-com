@@ -1,0 +1,28 @@
+{
+  "name": "mob-ecom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile cover e-commerce platform — Next.js storefront, Next.js admin, Express + Postgres API",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend",
+    "admin"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:admin": "npm run dev --workspace admin",
+    "dev": "concurrently -n backend,frontend,admin -c blue,green,magenta \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:admin\"",
+    "build": "npm run build --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend",
+    "db:studio": "npm run db:studio --workspace backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
