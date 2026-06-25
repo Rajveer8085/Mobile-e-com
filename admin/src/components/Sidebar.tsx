@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/cn';
 import { ADMIN_NAME } from '@/lib/env';
@@ -25,9 +26,9 @@ export function Sidebar() {
 
   return (
     <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="flex h-16 items-center px-6 font-display text-lg font-extrabold text-ink">
-        {ADMIN_NAME.split(' ')[0]}<span className="text-gradient">.</span>
-        <span className="ml-2 rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">admin</span>
+      <div className="flex h-16 items-center gap-2 px-5">
+        <Image src="/images/brand/logo.png" alt={ADMIN_NAME} width={40} height={40} className="h-9 w-auto" />
+        <span className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">admin</span>
       </div>
       <nav className="flex-1 space-y-1 px-3 py-4">
         {links.map((l) => (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/env';
 
@@ -31,7 +32,9 @@ export function Footer() {
       <Container>
         <div className="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <div className="font-display text-xl font-extrabold text-ink">{SITE_NAME}<span className="text-gradient">.</span></div>
+            <Link href="/" className="inline-flex items-center" aria-label={SITE_NAME}>
+              <Image src="/images/brand/logo.png" alt={SITE_NAME} width={72} height={72} className="h-16 w-auto" />
+            </Link>
             <p className="mt-3 max-w-xs text-sm text-ink-muted">{SITE_TAGLINE}. Protection that fits your phone and your style — designed in India.</p>
             <div className="mt-4 flex gap-2">
               {['Visa', 'UPI', 'Mastercard', 'COD'].map((m) => (

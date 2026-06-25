@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import type { Category } from '@mobcover/shared';
 import { Container } from '@/components/ui/Container';
@@ -81,8 +82,8 @@ export function Navbar({ categories }: { categories: Category[] }) {
               <MenuIcon className="h-6 w-6" />
             </button>
 
-            <Link href="/" className="shrink-0 font-display text-xl font-extrabold tracking-tight">
-              {SITE_NAME}<span className="text-gradient">.</span>
+            <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={SITE_NAME}>
+              <Image src="/images/brand/logo.png" alt={SITE_NAME} width={48} height={48} priority className="h-11 w-auto" />
             </Link>
 
             {/* Desktop nav */}
@@ -209,7 +210,9 @@ export function Navbar({ categories }: { categories: Category[] }) {
           <div className="absolute inset-0 bg-ink/40" onClick={() => setDrawer(false)} aria-hidden />
           <div className="absolute left-0 top-0 h-full w-[86%] max-w-sm overflow-y-auto bg-white p-5 shadow-card">
             <div className="flex items-center justify-between">
-              <Link href="/" className="font-display text-xl font-extrabold">{SITE_NAME}<span className="text-gradient">.</span></Link>
+              <Link href="/" className="flex items-center" aria-label={SITE_NAME}>
+                <Image src="/images/brand/logo.png" alt={SITE_NAME} width={44} height={44} className="h-10 w-auto" />
+              </Link>
               <button onClick={() => setDrawer(false)} aria-label="Close menu" className="rounded-xl p-2 hover:bg-slate-100"><CloseIcon className="h-6 w-6" /></button>
             </div>
             <form onSubmit={onSearch} className="mt-4">

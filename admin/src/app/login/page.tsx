@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Card, Field, Input } from '@/components/ui';
+import Image from 'next/image';
 import { ADMIN_NAME } from '@/lib/env';
 import { useLoginMutation } from '@/store/api/adminApi';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -42,8 +43,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm p-8">
         <div className="mb-6 text-center">
-          <div className="text-xl font-bold text-ink">{ADMIN_NAME.split(' ')[0]}<span className="text-brand-600">.</span></div>
-          <p className="mt-1 text-sm text-ink-muted">Sign in to the admin panel</p>
+          <Image src="/images/brand/logo.png" alt={ADMIN_NAME} width={72} height={72} priority className="mx-auto h-16 w-auto" />
+          <p className="mt-2 text-sm text-ink-muted">Sign in to the admin panel</p>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
